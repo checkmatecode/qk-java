@@ -2,16 +2,18 @@ package com.qk.common;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @author 李智勇
  * @data 2025/9/29 9:25
  */
 @Data
-public class Result {
-    private Integer code; //编码：1成功，0为失败
-    private String msg; //错误信息
-    private Object data; //数据
-//私有化构造器
+public class Result implements Serializable {
+    private Integer code;
+    private String msg;
+    private Object data;
+
     private Result(){}
     public static Result success() {
         Result result = new Result();
