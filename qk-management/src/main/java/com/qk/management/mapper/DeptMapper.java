@@ -11,7 +11,6 @@ import java.util.List;
  */
 @Mapper
 public interface DeptMapper {
-    @Update("update dept set name = #{name},status = #{status},update_time = #{updateTime} where id = #{id}")
     void update(Dept dept);
 
     @Select("select * from dept where id = #{id}")
