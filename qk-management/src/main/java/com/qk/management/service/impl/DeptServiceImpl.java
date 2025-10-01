@@ -16,10 +16,15 @@ import java.util.List;
  */
 
 @Service
-
 public class DeptServiceImpl implements DeptService {
     @Autowired
     private DeptMapper deptMapper;
+
+    @Override
+    public Dept getById(Integer id) {
+        Dept dept = deptMapper.selectById(id);
+        return dept;
+    }
 
     @Override
     public PageResult<Dept> page(String name, Integer status, Integer page, Integer pageSize) {

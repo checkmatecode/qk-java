@@ -4,6 +4,7 @@ import com.qk.entity.Dept;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -13,6 +14,9 @@ import java.util.List;
  */
 @Mapper
 public interface DeptMapper {
+    @Select("select * from dept where id = #{id}")
+    Dept selectById(Integer id);
+
     Integer count(@Param("name") String name,
                   @Param("status") Integer status);
 

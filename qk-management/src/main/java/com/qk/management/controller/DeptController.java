@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.*;
 public class DeptController {
     @Autowired
     private DeptService deptService;
+
+    @GetMapping("/{id}")
+    public Result getById(@PathVariable("id") Integer id) {
+        Dept dept = deptService.getById(id);
+        return Result.success(dept);
+    }
     @GetMapping
     public Result page(
             @RequestParam(name = "name", required = false) String name,
