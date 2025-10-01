@@ -18,6 +18,10 @@ import java.util.List;
 @Service
 public class DeptServiceImpl implements DeptService {
     @Override
+    public void deleteById(Integer id) {
+        deptMapper.deleteById(id);
+    }
+    @Override
     public void update(Dept dept) {
         dept.setUpdateTime(LocalDateTime.now());
         deptMapper.update(dept);

@@ -8,6 +8,8 @@ import com.qk.entity.Dept;
  * @data 2025/9/29 10:54
  */
 public interface DeptService {
+    void deleteById(Integer id);
+
     void update(Dept dept);
 
     Dept getById(Integer id);
