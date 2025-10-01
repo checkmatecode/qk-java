@@ -13,6 +13,12 @@ public class DeptController {
     @Autowired
     private DeptService deptService;
 
+    @PutMapping
+    public Result update(@RequestBody Dept dept){
+        deptService.update(dept);
+        return Result.success();
+    }
+
     @GetMapping("/{id}")
     public Result getById(@PathVariable("id") Integer id) {
         Dept dept = deptService.getById(id);

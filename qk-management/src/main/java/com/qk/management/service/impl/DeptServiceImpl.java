@@ -17,6 +17,12 @@ import java.util.List;
 
 @Service
 public class DeptServiceImpl implements DeptService {
+    @Override
+    public void update(Dept dept) {
+        dept.setUpdateTime(LocalDateTime.now());
+        deptMapper.update(dept);
+    }
+
     @Autowired
     private DeptMapper deptMapper;
 

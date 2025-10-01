@@ -8,6 +8,8 @@ import com.qk.entity.Dept;
  * @data 2025/9/29 10:54
  */
 public interface DeptService {
+    void update(Dept dept);
+
     Dept getById(Integer id);
 
     PageResult<Dept> page(String name, Integer status, Integer page, Integer pageSize);
