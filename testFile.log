@@ -1,0 +1,23 @@
+427  [main] INFO  c.q.m.QkManagementApplication -- Starting QkManagementApplication using Java 17.0.15 with PID 76632 (C:\CheckMate\Projects\WEB-Projects\qk-parent\qk-management\target\classes started by 24811 in C:\CheckMate\Projects\WEB-Projects\qk-parent)
+428  [main] INFO  c.q.m.QkManagementApplication -- No active profile set, falling back to 1 default profile: "default"
+943  [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer -- Tomcat initialized with port 8080 (http)
+951  [main] INFO  o.a.coyote.http11.Http11NioProtocol -- Initializing ProtocolHandler ["http-nio-8080"]
+952  [main] INFO  o.a.catalina.core.StandardService -- Starting service [Tomcat]
+952  [main] INFO  o.a.catalina.core.StandardEngine -- Starting Servlet engine: [Apache Tomcat/10.1.41]
+979  [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] -- Initializing Spring embedded WebApplicationContext
+979  [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext -- Root WebApplicationContext: initialization completed in 527 ms
+1261 [main] INFO  o.a.coyote.http11.Http11NioProtocol -- Starting ProtocolHandler ["http-nio-8080"]
+1272 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer -- Tomcat started on port 8080 (http) with context path '/'
+1277 [main] INFO  c.q.m.QkManagementApplication -- Started QkManagementApplication in 1.115 seconds (process running for 1.496)
+9475 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] -- Initializing Spring DispatcherServlet 'dispatcherServlet'
+9475 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet -- Initializing Servlet 'dispatcherServlet'
+9475 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet -- Completed initialization in 0 ms
+9538 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Starting...
+9732 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool -- HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7e8c5eeb
+9737 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Start completed.
+9800 [http-nio-8080-exec-1] INFO  c.q.m.controller.DeptController -- 分页查询部门,参数:部门名称=,部门状态=null,当前页码=1,每页大小=10
+18039 [http-nio-8080-exec-2] INFO  c.q.m.controller.DeptController -- 查询部门id:7
+31052 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown -- Commencing graceful shutdown. Waiting for active requests to complete
+31164 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown -- Graceful shutdown complete
+31166 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown initiated...
+31169 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown completed.
