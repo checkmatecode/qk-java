@@ -28,6 +28,7 @@
         <mybatis-spring-boot.version>3.0.4</mybatis-spring-boot.version>
         <lombok.version>1.18.38</lombok.version>
         <pagehelper.version>2.1.1</pagehelper.version>
+        <hutool.version>5.8.40</hutool.version>
     </properties>
 
     <dependencyManagement>
@@ -48,6 +49,11 @@
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper-spring-boot-starter</artifactId>
                 <version>${pagehelper.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
