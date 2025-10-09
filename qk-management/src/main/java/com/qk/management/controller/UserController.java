@@ -24,8 +24,8 @@ public class UserController {
     private UserService userService;
     @GetMapping("/list")
     public Result getUserList(UserDTO dto){
-        PageResult<UserDO> UserPageResult = userService.list(dto);
-        return Result.success(UserPageResult);
+        PageResult<UserDO> userPageResult = userService.list(dto);
+        return Result.success(userPageResult);
     }
 
     @PutMapping
