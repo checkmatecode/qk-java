@@ -26,6 +26,24 @@ public class UserServiceImpl implements UserService {
     private UserMapper userMapper;
     private static final String DEFAULT_PASSWORD_SUFIX = "123";
     @Override
+    public void updateUser(User user) {
+        user.setUpdateTime(LocalDateTime.now());
+        String rawPassword = new StringBuilder(user.getUsername()).append(DEFAULT_PASSWORD_SUFIX).toString();
+        String encodedPassword = DigestUtils.md5DigestAsHex(rawPassword.getBytes());
+        user.setPassword(encodedPassword);
+        userMapper.update(user);
+    }
+
+    @Override
+    public User getUserById(Integer id) {
+        return userMapper.selectById(id);
+    }
+
+    @Override
+    public void deleteUsers(List<Integer> ids) {
+        userMapper.deleteByIds(ids);
+    }
+    @Override
     public void add(User user) {
         boolean hasNull = BeanUtil.hasNullField(user, "id", "password", "roleId", "deptId", "image", "remark", "updateTime", "createTime");
         if (hasNull) {
