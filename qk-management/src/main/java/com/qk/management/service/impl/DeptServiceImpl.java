@@ -1,5 +1,7 @@
 package com.qk.management.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
 import com.qk.entity.Dept;
 import com.qk.management.mapper.DeptMapper;
@@ -17,6 +19,18 @@ import java.util.List;
 
 @Service
 public class DeptServiceImpl implements DeptService {
+    @Autowired
+    private DeptMapper deptMapper;
+    @Override
+    public PageResult<Dept> deptPage(Integer page, Integer pageSize) {
+        PageHelper.startPage(page,pageSize);
+        List<Dept> depts = deptMapper.getDepts();
+        Page<Dept> pageInfo = (Page<Dept>) depts;
+        return PageResult.<Dept>builder()
+                .total((int)pageInfo.getTotal())
+                .rows(pageInfo.getResult())
+                .build();
+    }
     @Override
     public void deleteById(Integer id) {
         deptMapper.deleteById(id);
@@ -26,10 +40,6 @@ public class DeptServiceImpl implements DeptService {
         dept.setUpdateTime(LocalDateTime.now());
         deptMapper.update(dept);
     }
-
-    @Autowired
-    private DeptMapper deptMapper;
-
     @Override
     public Dept getById(Integer id) {
         Dept dept = deptMapper.selectById(id);

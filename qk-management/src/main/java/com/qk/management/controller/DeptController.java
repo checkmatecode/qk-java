@@ -14,6 +14,14 @@ import org.springframework.web.bind.annotation.*;
 public class DeptController {
     @Autowired
     private DeptService deptService;
+    @GetMapping("/list")
+    public Result deptPage(
+            @RequestParam(name = "page",  defaultValue = "1") Integer page,
+            @RequestParam(name = "pageSize",  defaultValue = "10") Integer pageSize){
+        PageResult<Dept> deptPageResult = deptService.deptPage(page, pageSize);
+        log.info("分页查询部门,参数:当前页码={},每页大小={}", page, pageSize);
+        return Result.success(deptPageResult);
+    }
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除部门id:{}",id);

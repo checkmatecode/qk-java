@@ -11,6 +11,8 @@ import java.util.List;
  */
 @Mapper
 public interface DeptMapper {
+    List<Dept> getDepts();
+
     @Delete("delete from dept where id = #{id}")
     void deleteById(Integer id);
 
