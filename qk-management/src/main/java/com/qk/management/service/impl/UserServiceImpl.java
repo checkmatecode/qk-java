@@ -1,6 +1,7 @@
 package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.PhoneUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
@@ -54,6 +55,7 @@ public class UserServiceImpl implements UserService {
         String rawPassword = new StringBuilder(user.getUsername()).append(DEFAULT_PASSWORD_SUFIX).toString();
         String encodedPassword = DigestUtils.md5DigestAsHex(rawPassword.getBytes());
         user.setPassword(encodedPassword);
+
         userMapper.insert(user);
     }
 
@@ -61,7 +63,18 @@ public class UserServiceImpl implements UserService {
     public PageResult<UserDO> list(UserDTO dto) {
         PageHelper.startPage(dto.getPage(), dto.getPageSize());
         List<UserDO> result = userMapper.selectByPage(dto);
+        // 遍历结果列表，对每个用户的手机号进行隐藏处理
+        for (UserDO user : result) {
+            if (user.getPhone() != null && !user.getPhone().isEmpty()) {
+                // 使用 Hutool 工具类隐藏手机号中间四位
+                String hiddenPhone = cn.hutool.core.util.DesensitizedUtil.mobilePhone(user.getPhone());
+                user.setPhone(hiddenPhone);
+            }
+        }
+
+
         Page<UserDO> page = (Page<UserDO>)  result;
+
         return PageResult.<UserDO>builder()
                 .total(Long.valueOf(page.getTotal()).intValue())
                 .rows(page.getResult())
