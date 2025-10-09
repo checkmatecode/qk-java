@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.qk.management.mapper.RoleMapper">
+    <update id="update">
+        update role
+        <set>
+            <if test="name != null and name!=''">
+                name=#{name},
+            </if>
+            <if test="label != null">
+                label=#{label},
+            </if>
+            <if test="remark != null">
+                remark=#{remark},
+            </if>
+            <if test="updateTime != null">
+                update_time=#{updateTime},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+
+    <select id="selectBypage" resultType="com.qk.entity.Role">
+        select * from role
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+</mapper>
