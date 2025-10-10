@@ -11,7 +11,8 @@ import java.util.List;
  */
 @Mapper
 public interface DeptMapper {
-    List<Dept> getDepts();
+    @Select("select * from dept where status = 1")
+    List<Dept> selectAll();
 
     @Delete("delete from dept where id = #{id}")
     void deleteById(Integer id);

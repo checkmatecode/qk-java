@@ -3,12 +3,14 @@ package com.qk.management.service;
 import com.qk.common.PageResult;
 import com.qk.entity.Dept;
 
+import java.util.List;
+
 /**
  * @author 李智勇
  * @data 2025/9/29 10:54
  */
 public interface DeptService {
-    PageResult<Dept> deptPage(Integer page, Integer pageSize);
+    List<Dept> list();
 
     void deleteById(Integer id);
 

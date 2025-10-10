@@ -20,11 +20,16 @@ import java.util.List;
 public class RoleServiceImpl implements RoleService {
     @Autowired
     private RoleMapper roleMapper;
+
+    @Override
+    public List<Role> list() {
+        return roleMapper.selectAll();
+    }
+
     @Override
     public void deleteById(Integer id) {
         roleMapper.deleteById(id);
     }
-
     @Override
     public void update(Role role) {
         role.setUpdateTime(LocalDateTime.now());

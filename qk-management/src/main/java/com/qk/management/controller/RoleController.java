@@ -19,15 +19,9 @@ public class RoleController {
     @Autowired
     private RoleService roleService;
     @GetMapping("/list")
-    public Result rolePage(@RequestParam(name = "name", required = false) String name,
-                           @RequestParam(name = "page",  defaultValue = "1") Integer page,
-                           @RequestParam(name = "pageSize",  defaultValue = "10") Integer pageSize)
-    {
-        PageResult<Role> rolePageResult = roleService.page(name, page, pageSize);
-        log.info("分页查询角色,参数:角色名称={},当前页码={},每页大小={}", name, page, pageSize);
-        return Result.success(rolePageResult);
+    public Result list(){
+        return Result.success(roleService.list());
     }
-
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除角色id:{}",id);

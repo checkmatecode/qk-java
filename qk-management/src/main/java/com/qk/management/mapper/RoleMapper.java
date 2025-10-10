@@ -11,6 +11,8 @@ import java.util.List;
  */
 @Mapper
 public interface RoleMapper {
+    @Select("select * from role")
+    List<Role> selectAll();
 
     @Delete("delete from role where id = #{id}")
     void deleteById(Integer id);

@@ -21,16 +21,12 @@ import java.util.List;
 public class DeptServiceImpl implements DeptService {
     @Autowired
     private DeptMapper deptMapper;
+
     @Override
-    public PageResult<Dept> deptPage(Integer page, Integer pageSize) {
-        PageHelper.startPage(page,pageSize);
-        List<Dept> depts = deptMapper.getDepts();
-        Page<Dept> pageInfo = (Page<Dept>) depts;
-        return PageResult.<Dept>builder()
-                .total((int)pageInfo.getTotal())
-                .rows(pageInfo.getResult())
-                .build();
+    public List<Dept> list() {
+        return deptMapper.selectAll();
     }
+
     @Override
     public void deleteById(Integer id) {
         deptMapper.deleteById(id);
