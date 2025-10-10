@@ -6,6 +6,9 @@ package com.qk.common.enums;
  */
 public enum ParamEnum implements Code{
     PARAM_ERROR("参数错误", 10001),
+    LOGIN_PASSWORD_ERROR("登录密码错误", 10002),
+    LOGIN_USERNAME_ERROR("登录用户名错误", 10003),
+    LOGIN_STATUS_ERROR("登录用户被停用", 10004),
     ;
 
     private final String msg;

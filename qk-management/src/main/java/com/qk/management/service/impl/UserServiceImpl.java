@@ -2,6 +2,7 @@ package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.DesensitizedUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -37,32 +38,28 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private RoleMapper roleMapper;
     private static final String DEFAULT_PASSWORD_SUFIX = "123";
-
+    private static final Integer USER_STATUS_UNNORMAL = 0;
     @Override
     public UserLoginVO login(UserLoginDTO dto) {
-        // 1. 参数合法性校验
         boolean hasNull = BeanUtil.hasNullField(dto);
         if (hasNull){
-            throw new RuntimeException("参数错误");
+            CommonException.throwCommonException(ParamEnum.PARAM_ERROR);
         }
-        // 2. 根据用户名查询数据库获取用户对象
         User dbUser = userMapper.selectByUsername(dto.getUsername());
-        // 3. 数据合法性校验
         if (Objects.isNull(dbUser)){
-            throw new RuntimeException("用户不存在");
+            CommonException.throwCommonException(ParamEnum.LOGIN_USERNAME_ERROR);
 
         }
-        // 4. 密码校验
-        // 4.1获取前端用户传递密码,对其进行MD5
+        if (ObjectUtil.equals(dbUser.getStatus(), USER_STATUS_UNNORMAL)){
+            CommonException.throwCommonException(ParamEnum.LOGIN_STATUS_ERROR);
+        }
         String userPassword = DigestUtils.md5DigestAsHex(dto.getPassword().getBytes());
         String encodedPassword = dbUser.getPassword();
         boolean isChecked = ObjectUtil.equals(userPassword, encodedPassword);
         if (!isChecked){
-            throw new RuntimeException("密码错误");
+            CommonException.throwCommonException(ParamEnum.LOGIN_PASSWORD_ERROR);
 
         }
-        // 5. 数据封装返回
-        // 5.1 根据角色id查询角色信息 【 角色标签 方式1 多表关联查询  方式2 根据角色id查询角色表】
         Role role = roleMapper.selectById(dbUser.getRoleId());
         return UserLoginVO.builder()
                 .id(dbUser.getId())
@@ -123,7 +120,7 @@ public class UserServiceImpl implements UserService {
         for (UserDO user : result) {
             if (user.getPhone() != null && !user.getPhone().isEmpty()) {
                 // 使用 Hutool 工具类隐藏手机号中间四位
-                String hiddenPhone = cn.hutool.core.util.DesensitizedUtil.mobilePhone(user.getPhone());
+                String hiddenPhone = DesensitizedUtil.mobilePhone(user.getPhone());
                 user.setPhone(hiddenPhone);
             }
         }
