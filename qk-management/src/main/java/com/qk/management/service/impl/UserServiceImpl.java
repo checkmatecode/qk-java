@@ -1,21 +1,26 @@
 package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.PhoneUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
+import com.qk.dto.user.UserLoginDTO;
+import com.qk.entity.Role;
 import com.qk.entity.User;
+import com.qk.management.mapper.RoleMapper;
 import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.UserService;
+import com.qk.vo.user.UserLoginVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @author 李智勇
@@ -25,7 +30,47 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private RoleMapper roleMapper;
     private static final String DEFAULT_PASSWORD_SUFIX = "123";
+
+    @Override
+    public UserLoginVO login(UserLoginDTO dto) {
+        // 1. 参数合法性校验
+        boolean hasNull = BeanUtil.hasNullField(dto);
+        if (hasNull){
+            throw new RuntimeException("参数错误");
+        }
+        // 2. 根据用户名查询数据库获取用户对象
+        User dbUser = userMapper.selectByUsername(dto.getUsername());
+        // 3. 数据合法性校验
+        if (Objects.isNull(dbUser)){
+            throw new RuntimeException("用户不存在");
+
+        }
+        // 4. 密码校验
+        // 4.1获取前端用户传递密码,对其进行MD5
+        String userPassword = DigestUtils.md5DigestAsHex(dto.getPassword().getBytes());
+        String encodedPassword = dbUser.getPassword();
+        boolean isChecked = ObjectUtil.equals(userPassword, encodedPassword);
+        if (!isChecked){
+            throw new RuntimeException("密码错误");
+
+        }
+        // 5. 数据封装返回
+        // 5.1 根据角色id查询角色信息 【 角色标签 方式1 多表关联查询  方式2 根据角色id查询角色表】
+        Role role = roleMapper.selectById(dbUser.getRoleId());
+        return UserLoginVO.builder()
+                .id(dbUser.getId())
+                .username(dbUser.getUsername())
+                .name(dbUser.getName())
+                .image(dbUser.getImage())
+                .roleLabel(role.getLabel())
+                // TODO token 未处理
+                .build();
+
+    }
+
     @Override
     public void updateUser(User user) {
         user.setUpdateTime(LocalDateTime.now());

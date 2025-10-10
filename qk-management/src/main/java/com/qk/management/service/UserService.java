@@ -3,7 +3,9 @@ package com.qk.management.service;
 import com.qk.common.PageResult;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
+import com.qk.dto.user.UserLoginDTO;
 import com.qk.entity.User;
+import com.qk.vo.user.UserLoginVO;
 
 import java.util.List;
 
@@ -12,6 +14,8 @@ import java.util.List;
  * @data 2025/10/8 11:33
  */
 public interface UserService {
+    UserLoginVO login(UserLoginDTO dto);
+
     void updateUser(User user);
 
     User getUserById(Integer id);

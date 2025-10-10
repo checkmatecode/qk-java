@@ -14,6 +14,9 @@ import java.util.List;
  */
 @Mapper
 public interface UserMapper {
+    @Select("select * from user where username = #{username}")
+    User selectByUsername(String username);
+
     void update(User user);
 
     @Select("select * from user where id = #{id}")
