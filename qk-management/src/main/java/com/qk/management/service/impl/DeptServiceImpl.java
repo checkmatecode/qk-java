@@ -1,7 +1,5 @@
 package com.qk.management.service.impl;
 
-import com.github.pagehelper.Page;
-import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
 import com.qk.entity.Dept;
 import com.qk.management.mapper.DeptMapper;

@@ -42,7 +42,7 @@
     </update>
     <delete id="deleteByIds">
         delete from user where id in
-        <foreach item="id" collection="list" separator="," open="(" close=")">
+        <foreach item="id" collection="ids" separator="," open="(" close=")">
             #{id}
         </foreach>
     </delete>
