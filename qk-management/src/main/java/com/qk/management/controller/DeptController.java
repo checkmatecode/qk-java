@@ -47,6 +47,7 @@ public class DeptController {
     {
         PageResult<Dept> pageResult = deptService.page(name, status, page, pageSize);
         log.info("分页查询部门,参数:部门名称={},部门状态={},当前页码={},每页大小={}", name, status, page, pageSize);
+        log.info("-----------------------++++++部门列表方法+++++--------------------------");
         return Result.success(pageResult);
     }
 

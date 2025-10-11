@@ -16,7 +16,7 @@ import java.io.IOException;
  * @data 2025/10/11 11:40
  */
 @Slf4j
-@WebFilter("/*")
+//@WebFilter("/*")
 public class LoginCheckFilter implements  Filter{
     private static final String LOGIN_PATH = "/login";
     private static final String TOKEN_HEADER_NAME = "token";
