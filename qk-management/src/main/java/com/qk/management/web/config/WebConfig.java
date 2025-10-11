@@ -1,6 +1,6 @@
 package com.qk.management.web.config;
 
-import com.qk.management.web.interceptor.MyInterceptor;
+import com.qk.management.web.interceptor.LoginCheckInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -13,11 +13,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     @Autowired
-    private MyInterceptor myInterceptor;
+    private LoginCheckInterceptor loginCheckInterceptor;
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(myInterceptor)
+        registry.addInterceptor(loginCheckInterceptor)
                 .addPathPatterns("/**")
+                // 登录接口不拦截，也就意味只要请求到达拦截器就一定不是登录请求
                 .excludePathPatterns("/login");
     }
 }
