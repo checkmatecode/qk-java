@@ -13,7 +13,11 @@ import java.util.List;
 @Mapper
 public interface CourseMapper {
 
-    List<Course> getSubject(Integer subject);
+    @Select("select * from course where subject = #{subjectId}")
+    List<Course> selectBySubject(Integer subjectId);
+
+    @Select("select * from course")
+    List<Course> selectAll();
 
     @Delete("delete from course where id = #{id}")
     void deleteById(Integer id);
@@ -29,4 +33,6 @@ public interface CourseMapper {
 
     @Insert("insert into course(subject,name,price,target,description,create_time,update_time) values(#{subject},#{name},#{price},#{target},#{description},#{createTime},#{updateTime})")
     void insert(Course course);
+
+
 }

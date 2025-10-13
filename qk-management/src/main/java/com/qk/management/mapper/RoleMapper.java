@@ -11,6 +11,9 @@ import java.util.List;
  */
 @Mapper
 public interface RoleMapper {
+    @Select("select * from role where label = #{roleLabel}")
+    Role selectByLabel(String roleLabel);
+
     @Select("select * from role")
     List<Role> selectAll();
 

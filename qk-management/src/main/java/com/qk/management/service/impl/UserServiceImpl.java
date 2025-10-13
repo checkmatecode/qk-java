@@ -23,6 +23,7 @@ import com.qk.vo.user.UserLoginVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -78,6 +79,21 @@ public class UserServiceImpl implements UserService {
 
     }
 
+    @Override
+    public List<User> listByDept(Integer deptId) {
+        return userMapper.selectByDeptId(deptId);
+    }
+
+    @Override
+    public List<User> listByRole(String roleLabel) {
+        // 根据角色label 查询角色表获取角色
+        Role role = roleMapper.selectByLabel(roleLabel);
+        if (ObjectUtils.isEmpty(role)) {
+            throw new RuntimeException("角色不存在");
+        }
+        return userMapper.selectByRoleId(role.getId());
+
+    }
     @Override
     public void updateUser(User user) {
         user.setUpdateTime(LocalDateTime.now());

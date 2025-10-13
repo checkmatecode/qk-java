@@ -22,6 +22,14 @@ import java.util.List;
 public class UserController {
     @Autowired
     private UserService userService;
+    @GetMapping("/dept/{deptId}")
+    public Result listByDept(@PathVariable Integer deptId) {
+        return Result.success(userService.listByDept(deptId));
+    }
+    @GetMapping("/role/{roleLabel}")
+    public Result listByRole(@PathVariable String roleLabel) {
+        return Result.success(userService.listByRole(roleLabel));
+    }
     @GetMapping("/list")
     public Result getUserList(UserDTO dto){
         PageResult<UserDO> userPageResult = userService.list(dto);

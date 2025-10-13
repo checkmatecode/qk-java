@@ -14,6 +14,7 @@ import java.util.List;
  */
 @Mapper
 public interface ActivityMapper {
+    @Select("select * from activity where type = #{type}")
     List<Activity> selectByType(Integer type);
 
     void update(Activity activity);

@@ -18,13 +18,10 @@ import org.springframework.web.bind.annotation.*;
 public class ActivityController {
     @Autowired
     private ActivityService activityService;
-@GetMapping("/type/{type}")
-public Result getByType(@PathVariable("type") Integer type,
-                         @RequestParam(name = "page",  defaultValue = "1") Integer page,
-                         @RequestParam(name = "pageSize",  defaultValue = "10") Integer pageSize) {
-        PageResult<Activity> activityPageResult = activityService.pageType(type, page, pageSize);
-        return Result.success(activityPageResult);
-}
+    @GetMapping("/type/{type}")
+    public Result listType(@PathVariable Integer type) {
+        return Result.success(activityService.listByType(type));
+    }
     @PutMapping
     public Result update(@RequestBody Activity activity){
         activityService.update(activity);

@@ -18,24 +18,15 @@ import org.springframework.web.bind.annotation.*;
 public class CourseController {
     @Autowired
     private CourseService courseService;
-    @GetMapping("/subject/{subject}")
-    public Result getBySubject(@PathVariable("subject") Integer subject,
-                               @RequestParam(name = "page",  defaultValue = "1") Integer page,
-                               @RequestParam(name = "pageSize",  defaultValue = "10") Integer pageSize) {
-        PageResult<Course> coursePageSubject = courseService.pageSubject(subject, page, pageSize);
-        return Result.success(coursePageSubject);
+    @GetMapping("/subject/{subjectId}")
+    public Result listBySubject(@PathVariable Integer subjectId){
+        return Result.success(courseService.listBySubject(subjectId));
     }
     @GetMapping("/list")
-    public Result coursePage(@RequestParam(name = "subject", required = false) Integer subject,
-                             @RequestParam(name = "name", required = false) String name,
-                             @RequestParam(name = "target", required = false) Integer target,
-                             @RequestParam(name = "page",  defaultValue = "1") Integer page,
-                             @RequestParam(name = "pageSize",  defaultValue = "10") Integer pageSize)
-    {
-        PageResult<Course> coursePageResult = courseService.page(subject, name, target, page, pageSize);
-        log.info("分页查询课程,参数:课程主题={},课程名称={},课程目标={},当前页码={},每页大小={}", subject, name, target, page, pageSize);
-        return Result.success(coursePageResult);
+    public Result list(){
+        return Result.success(courseService.list());
     }
+
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除课程id:{}",id);

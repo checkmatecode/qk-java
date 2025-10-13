@@ -24,6 +24,11 @@ public class ActivityServiceImpl implements ActivityService {
     private ActivityMapper activityMapper;
 
     @Override
+    public List<Activity> listByType(Integer type) {
+        return activityMapper.selectByType( type);
+    }
+
+    @Override
     public PageResult<Activity> pageType(Integer type, Integer page, Integer pageSize) {
         PageHelper.startPage(page,pageSize);
         List<Activity> activities = activityMapper.selectByType(type);

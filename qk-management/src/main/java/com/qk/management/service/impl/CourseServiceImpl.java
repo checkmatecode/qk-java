@@ -24,15 +24,15 @@ public class CourseServiceImpl implements CourseService {
     private CourseMapper courseMapper;
 
     @Override
-    public PageResult<Course> pageSubject(Integer subject, Integer page, Integer pageSize) {
-        PageHelper.startPage(page,pageSize);
-        List<Course> courses = courseMapper.getSubject(subject);
-        Page<Course> pageInfo = (Page<Course>) courses;
-        return PageResult.<Course>builder()
-                .total((int)pageInfo.getTotal())
-                .rows(pageInfo.getResult())
-                .build();
+    public List<Course> listBySubject(Integer subjectId) {
+        return courseMapper.selectBySubject(subjectId);
     }
+
+    @Override
+    public List<Course> list() {
+        return courseMapper.selectAll();
+    }
+
     @Override
     public void deleteById(Integer id) {
         courseMapper.deleteById(id);

@@ -14,6 +14,12 @@ import java.util.List;
  */
 @Mapper
 public interface UserMapper {
+    @Select("select * from user where dept_id = #{id}")
+    List<User> selectByDeptId(Integer deptId);
+
+    @Select("select * from user where role_id = #{id}")
+    List<User> selectByRoleId(Integer id);
+
     @Select("select * from user where username = #{username}")
     User selectByUsername(String username);
 
@@ -27,4 +33,6 @@ public interface UserMapper {
     void insert(User user);
 
     List<UserDO> selectByPage(UserDTO dto);
+
+
 }

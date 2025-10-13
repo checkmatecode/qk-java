@@ -16,6 +16,10 @@ import java.util.List;
 public interface UserService {
     UserLoginVO login(UserLoginDTO dto);
 
+    List<User> listByDept(Integer deptId);
+
+    List<User> listByRole(String roleLabel);
+
     void updateUser(User user);
 
     User getUserById(Integer id);
@@ -25,4 +29,6 @@ public interface UserService {
     void add(User user);
 
     PageResult<UserDO> list(UserDTO dto);
+
+
 }
