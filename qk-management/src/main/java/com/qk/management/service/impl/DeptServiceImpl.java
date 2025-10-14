@@ -45,7 +45,7 @@ public class DeptServiceImpl implements DeptService {
         Integer total = deptMapper.count(name, status);
         Integer offset = (page-1)*pageSize;
         List<Dept> rows = deptMapper.selectByPage(name, status, offset, pageSize);
-        return PageResult.<Dept>builder().total(total).rows(rows).build();
+        return PageResult.<Dept>builder().total(Long.valueOf(total)).rows(rows).build();
     }
 
     @Override

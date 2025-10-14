@@ -1,6 +1,10 @@
 package com.qk.entity;
 
+import com.qk.LDtime;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
@@ -9,7 +13,10 @@ import java.time.LocalDateTime;
  * @data 2025/10/9 15:03
  */
 @Data
-public class Activity {
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Activity extends LDtime {
     private Integer id; //活动ID，主键
     private Integer channel; //渠道来源，1:线上活动, 2:推广介绍
     private String name; //活动名称
@@ -19,6 +26,4 @@ public class Activity {
     private Integer type; //活动类型，1:课程折扣, 2:代金券
     private Double discount; //课程折扣
     private Integer voucher; //代金券金额（元）
-    private LocalDateTime createTime; //创建时间
-    private LocalDateTime updateTime; //修改时间
 }

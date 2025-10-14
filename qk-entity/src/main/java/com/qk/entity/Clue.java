@@ -1,4 +1,5 @@
 package com.qk.entity;
+import com.qk.LDtime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,7 +14,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Clue {
+public class Clue extends LDtime {
     // 线索id, 主键
     private Integer id;
     // 手机号
@@ -42,8 +43,4 @@ public class Clue {
     private Integer level;
     // 下次跟进时间
     private LocalDateTime nextTime;
-    // 创建时间
-    private LocalDateTime createTime;
-    // 修改时间
-    private LocalDateTime updateTime;
 }

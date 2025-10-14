@@ -48,7 +48,7 @@ public class RoleServiceImpl implements RoleService {
         List<Role> roles = roleMapper.selectBypage(name);
         Page<Role> pageInfo = (Page<Role>) roles;
         return PageResult.<Role>builder()
-                .total((int)pageInfo.getTotal())
+                .total(pageInfo.getTotal())
                 .rows(pageInfo.getResult())
                 .build();
     }

@@ -1,5 +1,6 @@
 package com.qk.domain.user;
 
+import com.qk.LDtime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserDO {
+public class UserDO extends LDtime {
     /**
      * 用户ID，主键
      */
@@ -75,16 +76,6 @@ public class UserDO {
      * 备注，50字以内
      */
     private String remark;
-
-    /**
-     * 创建时间
-     */
-    private LocalDateTime createTime;
-
-    /**
-     * 修改时间
-     */
-    private LocalDateTime updateTime;
     // 部门名称
     private String deptName;
     // 角色名称

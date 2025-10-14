@@ -28,16 +28,7 @@ public class ActivityServiceImpl implements ActivityService {
         return activityMapper.selectByType( type);
     }
 
-    @Override
-    public PageResult<Activity> pageType(Integer type, Integer page, Integer pageSize) {
-        PageHelper.startPage(page,pageSize);
-        List<Activity> activities = activityMapper.selectByType(type);
-        Page<Activity> pageInfo = (Page<Activity>) activities;
-        return PageResult.<Activity>builder()
-                .total((int)pageInfo.getTotal())
-                .rows(pageInfo.getResult())
-                .build();
-    }
+
 
     @Override
     public void update(Activity activity) {
@@ -73,7 +64,7 @@ public class ActivityServiceImpl implements ActivityService {
         List<Activity> result = activityMapper.selectByPage(dto);
         Page<Activity> page = (Page<Activity>)  result;
         return PageResult.<Activity>builder()
-                .total(Long.valueOf(page.getTotal()).intValue())
+                .total(page.getTotal())
                 .rows(page.getResult())
                 .build();
     }

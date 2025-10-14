@@ -56,7 +56,7 @@ public class CourseServiceImpl implements CourseService {
         List<Course> courses = courseMapper.selectBypage(subject, name, target);
         Page<Course> pageInfo = (Page<Course>) courses;
         return PageResult.<Course>builder()
-                .total((int)pageInfo.getTotal())
+                .total(pageInfo.getTotal())
                 .rows(pageInfo.getResult())
                 .build();
     }

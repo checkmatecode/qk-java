@@ -14,7 +14,6 @@ import java.util.List;
 public interface ActivityService {
     List<Activity> listByType(Integer type);
 
-    PageResult<Activity> pageType(Integer type, Integer page, Integer pageSize);
 
     void update(Activity activity);
 

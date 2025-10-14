@@ -151,7 +151,7 @@ public class UserServiceImpl implements UserService {
         Page<UserDO> page = (Page<UserDO>)  result;
 
         return PageResult.<UserDO>builder()
-                .total(Long.valueOf(page.getTotal()).intValue())
+                .total(page.getTotal())
                 .rows(page.getResult())
                 .build();
     }
