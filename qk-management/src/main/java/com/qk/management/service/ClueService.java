@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
+import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.entity.Clue;
 import com.qk.vo.clue.ClueVO;
 
@@ -13,6 +14,8 @@ import com.qk.vo.clue.ClueVO;
  * @data 2025/10/13 20:53
  */
 public interface ClueService extends IService<Clue> {
+    void updateClueInfoById(UpdateClueInfoDTO dto);
+
     ClueVO getClueInfoById(Integer id);
 
     PageResult<ClueDO> clueList(ClueListDTO dto);
