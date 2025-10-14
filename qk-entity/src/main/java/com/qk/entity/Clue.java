@@ -1,4 +1,5 @@
 package com.qk.entity;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.qk.LDtime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -42,5 +43,6 @@ public class Clue extends LDtime {
     // 意向等级, 1:近期学习、2:打算学习(考虑中)、3:进行了解、4:打酱油
     private Integer level;
     // 下次跟进时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime nextTime;
 }
