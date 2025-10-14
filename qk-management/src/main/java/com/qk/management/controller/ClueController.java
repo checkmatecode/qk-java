@@ -8,6 +8,7 @@ import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.entity.Clue;
 import com.qk.management.service.ClueService;
+import com.qk.vo.clue.ClueVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +23,13 @@ import java.time.LocalDateTime;
 public class ClueController {
     @Autowired
     private ClueService clueService;
+
+    @GetMapping("/{id}")
+    public Result getClueInfoById(@PathVariable Integer id){
+        ClueVO vo= clueService.getClueInfoById(id);
+        return Result.success(vo);
+    }
+
     @PutMapping("/assign/{clueId}/{userId}")
     public Result updateClueById(@PathVariable Integer clueId, @PathVariable Integer userId) {
         clueService.updateById(Clue.builder()
