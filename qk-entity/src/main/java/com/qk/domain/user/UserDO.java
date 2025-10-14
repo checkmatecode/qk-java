@@ -1,6 +1,6 @@
 package com.qk.domain.user;
 
-import com.qk.LDtime;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserDO extends LDtime {
+public class UserDO  {
     /**
      * 用户ID，主键
      */
@@ -80,4 +80,7 @@ public class UserDO extends LDtime {
     private String deptName;
     // 角色名称
     private String roleName;
+    private LocalDateTime createTime; //创建时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime; //修改时间
 }

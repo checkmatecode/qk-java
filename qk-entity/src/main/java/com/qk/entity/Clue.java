@@ -1,6 +1,5 @@
 package com.qk.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.qk.LDtime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +14,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Clue extends LDtime {
+public class Clue {
     // 线索id, 主键
     private Integer id;
     // 手机号
@@ -45,4 +44,8 @@ public class Clue extends LDtime {
     // 下次跟进时间
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime nextTime;
+
+    private LocalDateTime createTime; //创建时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime; //修改时间
 }

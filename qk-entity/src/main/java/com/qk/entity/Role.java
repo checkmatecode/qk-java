@@ -1,10 +1,12 @@
 package com.qk.entity;
 
-import com.qk.LDtime;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 /**
  * @author 李智勇
@@ -14,7 +16,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Role extends LDtime {
+public class Role {
     // 角色id
     private Integer id;
     // 角色名称
@@ -23,5 +25,7 @@ public class Role extends LDtime {
     private String label;
     // 备注
     private String remark;
-
+    private LocalDateTime createTime; //创建时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime; //修改时间
 }

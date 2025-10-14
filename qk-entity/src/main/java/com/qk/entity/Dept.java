@@ -1,10 +1,12 @@
 package com.qk.entity;
 
-import com.qk.LDtime;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 /**
  * 部门实体类
@@ -14,7 +16,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Dept extends LDtime {
+public class Dept {
 
     /**
      * 部门id，主键
@@ -31,5 +33,7 @@ public class Dept extends LDtime {
      */
     private Integer status;
 
-
+    private LocalDateTime createTime; //创建时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime; //修改时间
 }
