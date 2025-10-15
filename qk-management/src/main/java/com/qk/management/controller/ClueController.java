@@ -27,10 +27,13 @@ public class ClueController {
     @Autowired
     private ClueService clueService;
 
+    @PutMapping("toBusiness/{id}")
+    public Result toBusiness(@PathVariable Integer id) {
+        clueService.toBusiness(id);
+        return Result.success();
+    }
     @PutMapping
     public Result updateClueInfoById(@RequestBody UpdateClueInfoDTO dto) {
-        // TODO 验证每一个请求都会开辟一条线程池中线程处理
-        log.info("=========================Controller 中 方法updateClueInfoById 处理线程名称是：{}",Thread.currentThread().getName());
         clueService.updateClueInfoById(dto);
         return Result.success();
     }
