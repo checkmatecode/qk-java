@@ -26,6 +26,7 @@ import com.qk.vo.clue.ClueVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -42,7 +43,7 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     private UserMapper userMapper;
     @Autowired
     private ClueTrackRecordMapper clueTrackRecordMapper;
-
+    @Transactional
     @Override
     public void updateClueInfoById(UpdateClueInfoDTO dto) {
         log.info("=========================Service 中 方法updateClueInfoById 处理线程名称是：{}",Thread.currentThread().getName());

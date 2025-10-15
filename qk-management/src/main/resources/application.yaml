@@ -27,3 +27,8 @@ aliyun:
     endpoint: https://oss-cn-hangzhou.aliyuncs.com
     bucket-name: checkmate-93
     region: cn-hangzhou
+
+#spring事务管理日志
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
