@@ -44,6 +44,8 @@ public class ClueVO {
     private LocalDateTime nextTime;
     // 线索跟进记录集合
     private List<ClueTrackRecordVO> trackRecords;
+    // 线索状态字段
+    private Integer status;
 
     /**
      *  线索跟进记录VO 静态内部类
