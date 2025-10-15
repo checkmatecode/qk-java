@@ -36,7 +36,6 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-        log.info("=========================拦截器处理线程名称是：{}",Thread.currentThread().getName());
         //1. 获取请求头中的token
         String token = request.getHeader(TOKEN_HEADER_NAME);
         //2. 判断token是否为空 java 8 ->  Optional  强制判空容器 ！ 思想：要求定义方法时候返回值定义成 Optional

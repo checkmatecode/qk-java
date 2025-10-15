@@ -69,7 +69,6 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     @Transactional
     @Override
     public void updateClueInfoById(UpdateClueInfoDTO dto) {
-        log.info("=========================Service 中 方法updateClueInfoById 处理线程名称是：{}",Thread.currentThread().getName());
         Clue clue = BeanUtil.copyProperties(dto, Clue.class);
         clue.setUpdateTime(LocalDateTime.now());
         if (dto.getStatus() == ClueStatusConstants.WAIT_FOLLOW_UP) {
