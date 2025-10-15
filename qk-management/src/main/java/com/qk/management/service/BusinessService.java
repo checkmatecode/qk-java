@@ -7,4 +7,5 @@ import com.qk.entity.Business;
  * @data 2025/10/15 11:26
  */
 public interface BusinessService extends IService<Business> {
+
 }

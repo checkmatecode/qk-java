@@ -14,4 +14,5 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 public class BusinessServiceImpl extends ServiceImpl<BusinessMapper, Business> implements BusinessService {
+
 }
