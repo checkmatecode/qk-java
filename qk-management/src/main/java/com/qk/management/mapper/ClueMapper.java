@@ -1,5 +1,6 @@
 package com.qk.management.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.qk.domain.clue.ClueCountDO;
 import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.entity.Clue;
@@ -13,5 +14,7 @@ import java.util.List;
  */
 @Mapper
 public interface ClueMapper extends BaseMapper<Clue>{
+    ClueCountDO selectCountClue();
+
     List<ClueDO> selectByPage(ClueListDTO dto);
 }
