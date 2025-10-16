@@ -14,6 +14,7 @@ import com.qk.domain.business.BusinessDO;
 
 import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
+import com.qk.dto.business.UpdateBusinessInfoDTO;
 import com.qk.entity.Business;
 import com.qk.entity.BusinessTrackRecord;
 import com.qk.management.mapper.BusinessMapper;
@@ -24,6 +25,7 @@ import com.qk.vo.business.BusinessVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -43,6 +45,22 @@ private BusinessMapper businessMapper;
 private BusinessTrackRecordMapper businessTrackRecordMapper;
 @Autowired
 private UserMapper userMapper;
+    @Transactional
+    @Override
+    public void updateBusinessInfoById(UpdateBusinessInfoDTO dto) {
+        Business business = BeanUtil.copyProperties(dto, Business.class);
+        business.setUpdateTime(LocalDateTime.now());
+        if (dto.getStatus() == BusinessStatusConstants.WAIT_FOLLOW_UP){
+            business.setStatus(BusinessStatusConstants.FOLLOW_UP);
+        }
+        this.baseMapper.updateById(business);
+        BusinessTrackRecord businessTrackRecord = BeanUtil.copyProperties(dto, BusinessTrackRecord.class);
+        businessTrackRecord.setCreateTime(LocalDateTime.now());
+        businessTrackRecord.setId(null);
+        businessTrackRecord.setBusinessId(business.getId());
+        this.businessTrackRecordMapper.insert(businessTrackRecord);
+    }
+
     @Override
     public BusinessVO getBusinessInfoById(Integer id) {
         Business business = this.baseMapper.selectById(id);
@@ -54,6 +72,7 @@ private UserMapper userMapper;
         businessVO.setTrackRecords(
         businessTrackRecords.stream().map(item -> {
             BusinessVO.BusinessTrackRecordVO vo = BeanUtil.copyProperties(item, BusinessVO.BusinessTrackRecordVO.class);
+            vo.setAssignName(userName);
             return vo;
         }).toList()
         );

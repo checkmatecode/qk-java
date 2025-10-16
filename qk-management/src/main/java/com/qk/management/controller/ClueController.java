@@ -26,8 +26,17 @@ import java.time.LocalDateTime;
 public class ClueController {
     @Autowired
     private ClueService clueService;
+    @PutMapping("/false/{id}")
+    public Result updateClueStatusToFalse(@PathVariable Integer id) {
+        clueService.updateById(Clue.builder()
+                .id(id)
+                .status(ClueStatusConstants.FAKE_CLUE)
+                .updateTime(LocalDateTime.now())
+                .build());
+        return Result.success();
+    }
 
-    @PutMapping("toBusiness/{id}")
+    @PutMapping("/toBusiness/{id}")
     public Result toBusiness(@PathVariable Integer id) {
         clueService.toBusiness(id);
         return Result.success();

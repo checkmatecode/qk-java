@@ -6,6 +6,7 @@ import com.qk.common.constant.BusinessStatusConstants;
 import com.qk.domain.business.BusinessDO;
 import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
+import com.qk.dto.business.UpdateBusinessInfoDTO;
 import com.qk.entity.Business;
 import com.qk.management.service.BusinessService;
 import com.qk.vo.business.BusinessVO;
@@ -21,11 +22,15 @@ import java.time.LocalDateTime;
  */
 
 @RestController
-
 @RequestMapping("/businesses")
 public class BusinessController {
     @Autowired
     private BusinessService businessService;
+    @PutMapping
+    public Result updateBusinessInfoById(@RequestBody UpdateBusinessInfoDTO dto) {
+        businessService.updateBusinessInfoById(dto);
+        return Result.success();
+    }
     @GetMapping("/{id}")
     public Result getBusinessInfoById(@PathVariable Integer id){
         BusinessVO vo= businessService.getBusinessInfoById(id);

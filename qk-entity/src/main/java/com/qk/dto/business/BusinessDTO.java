@@ -29,4 +29,5 @@ public class BusinessDTO {
     private Integer jobStatus; // 在职情况, 1: 在职, 0: 离职
     private Integer channel; // 渠道来源，1:线上活动, 2:推广介绍
     private String remark; // 备注
+
 }
