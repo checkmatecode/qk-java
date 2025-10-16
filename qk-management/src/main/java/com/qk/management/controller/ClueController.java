@@ -4,8 +4,10 @@ import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.common.constant.ClueStatusConstants;
 import com.qk.domain.clue.ClueDO;
+import com.qk.domain.clue.CluePoolDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
+import com.qk.dto.clue.ClueListPoolDTO;
 import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.entity.Clue;
 import com.qk.management.service.ClueService;
@@ -26,6 +28,11 @@ import java.time.LocalDateTime;
 public class ClueController {
     @Autowired
     private ClueService clueService;
+    @GetMapping("/pool")
+    public Result listPoolClue(ClueListPoolDTO dto) {
+        PageResult<CluePoolDO>  result = clueService.listPoolClue(dto);
+        return Result.success(result);
+    }
     @PutMapping("/false/{id}")
     public Result updateClueStatusToFalse(@PathVariable Integer id) {
         clueService.updateById(Clue.builder()

@@ -13,8 +13,10 @@ import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
 import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.domain.clue.ClueDO;
+import com.qk.domain.clue.CluePoolDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
+import com.qk.dto.clue.ClueListPoolDTO;
 import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.entity.Business;
 import com.qk.entity.Clue;
@@ -49,7 +51,19 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     @Autowired
     private BusinessMapper businessMapper;
 
+    @Override
+    public PageResult<CluePoolDO> listPoolClue(ClueListPoolDTO dto) {
+        PageHelper.startPage(dto.getPage(), dto.getPageSize());
+        List<CluePoolDO> list = this.baseMapper.selectFakeClueByPage(dto);
+        Page<CluePoolDO> page = (Page<CluePoolDO>) list;
+        return PageResult.<CluePoolDO>builder()
+                .total(page.getTotal())
+                .rows(page.getResult())
+                .build();
+    }
+
     @Transactional
+
     @Override
     public void toBusiness(Integer id) {
         Clue clue = this.baseMapper.selectById(id);

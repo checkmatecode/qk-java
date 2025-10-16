@@ -1,13 +1,32 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.qk.management.mapper.ClueMapper">
-    <select id="selectCountClue" resultType="com.qk.domain.clue.ClueCountDO">
+    <select id="selectFakeClueByPage" resultType="com.qk.domain.clue.CluePoolDO">
         SELECT
-            COUNT(1) AS clueTotal,
-            COUNT(IF(c.status = 1, 1, NULL)) AS clueWaitAllot,
-            COUNT(IF(c.status = 2, 1, NULL)) AS clueWaitFollow,
-            COUNT(IF(c.status = 3, 1, NULL)) AS clueFollowing,
-            COUNT(IF(c.status = 4, 1, NULL)) AS clueFalse,
-            COUNT(IF(c.status = 5, 1, NULL)) AS clueConvertBusiness
+        c.*,
+        a.name AS activityName
+        FROM clue c
+        LEFT JOIN activity a ON c.activity_id = a.id
+        <where>
+            AND c.status = 4
+            <if test="phone != null and phone != ''">
+                AND c.phone = #{phone}
+            </if>
+            <if test="channel != null">
+                AND c.channel = #{channel}
+            </if>
+            <if test="clueId != null">
+                AND c.id = #{clueId}
+            </if>
+        </where>
+        ORDER BY c.update_time DESC
+    </select>
+    <select id="selectCountClue" resultType="com.qk.domain.clue.ClueCountDO">
+        SELECT COUNT(1)                         AS clueTotal,
+               COUNT(IF(c.status = 1, 1, NULL)) AS clueWaitAllot,
+               COUNT(IF(c.status = 2, 1, NULL)) AS clueWaitFollow,
+               COUNT(IF(c.status = 3, 1, NULL)) AS clueFollowing,
+               COUNT(IF(c.status = 4, 1, NULL)) AS clueFalse,
+               COUNT(IF(c.status = 5, 1, NULL)) AS clueConvertBusiness
         FROM clue c
     </select>
     <select id="selectByPage" resultType="com.qk.domain.clue.ClueDO">
@@ -35,4 +54,5 @@
         </where>
         ORDER BY c.update_time DESC
     </select>
+
 </mapper>
