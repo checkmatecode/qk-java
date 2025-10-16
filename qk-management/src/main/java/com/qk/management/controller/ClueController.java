@@ -61,7 +61,7 @@ public class ClueController {
         return Result.success(result);
     }
     @PostMapping
-    public Result addRule(@RequestBody ClueDTO dto){
+    public Result addCule(@RequestBody ClueDTO dto){
         clueService.addClue(dto);
         return Result.success();
     }

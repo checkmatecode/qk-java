@@ -8,6 +8,7 @@ import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
 import com.qk.entity.Business;
 import com.qk.management.service.BusinessService;
+import com.qk.vo.business.BusinessVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,6 +26,11 @@ import java.time.LocalDateTime;
 public class BusinessController {
     @Autowired
     private BusinessService businessService;
+    @GetMapping("/{id}")
+    public Result getBusinessInfoById(@PathVariable Integer id){
+        BusinessVO vo= businessService.getBusinessInfoById(id);
+        return Result.success(vo);
+    }
     @PutMapping("/assign/{businessId}/{userId}")
     public Result updateBusinessById(@PathVariable Integer businessId, @PathVariable Integer userId) {
         businessService.updateById(Business.builder()
@@ -43,7 +49,7 @@ public class BusinessController {
     }
 
     @PostMapping
-    public Result add(@RequestBody BusinessDTO dto) {
+    public Result addBusiness(@RequestBody BusinessDTO dto) {
         businessService.businessadd(dto);
         return Result.success();
     }

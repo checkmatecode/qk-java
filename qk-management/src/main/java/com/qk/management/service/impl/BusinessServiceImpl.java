@@ -2,6 +2,7 @@ package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -14,8 +15,12 @@ import com.qk.domain.business.BusinessDO;
 import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
 import com.qk.entity.Business;
+import com.qk.entity.BusinessTrackRecord;
 import com.qk.management.mapper.BusinessMapper;
+import com.qk.management.mapper.BusinessTrackRecordMapper;
+import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.BusinessService;
+import com.qk.vo.business.BusinessVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,6 +39,26 @@ import java.util.Objects;
 public class BusinessServiceImpl extends ServiceImpl<BusinessMapper, Business> implements BusinessService {
 @Autowired
 private BusinessMapper businessMapper;
+@Autowired
+private BusinessTrackRecordMapper businessTrackRecordMapper;
+@Autowired
+private UserMapper userMapper;
+    @Override
+    public BusinessVO getBusinessInfoById(Integer id) {
+        Business business = this.baseMapper.selectById(id);
+        String userName = userMapper.selectById(business.getUserId()).getName();
+        List<BusinessTrackRecord> businessTrackRecords = businessTrackRecordMapper.selectList(Wrappers.lambdaQuery(BusinessTrackRecord.class)
+                .in(BusinessTrackRecord::getBusinessId, id)
+        );
+        BusinessVO businessVO = BeanUtil.copyProperties(business,BusinessVO.class);
+        businessVO.setTrackRecords(
+        businessTrackRecords.stream().map(item -> {
+            BusinessVO.BusinessTrackRecordVO vo = BeanUtil.copyProperties(item, BusinessVO.BusinessTrackRecordVO.class);
+            return vo;
+        }).toList()
+        );
+        return businessVO;
+    }
     @Override
     public PageResult<BusinessDO> businessList(BusinessListDTO dto) {
         PageHelper.startPage(dto.getPage(), dto.getPageSize());
