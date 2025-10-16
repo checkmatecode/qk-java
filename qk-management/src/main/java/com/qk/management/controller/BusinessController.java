@@ -1,16 +1,14 @@
 package com.qk.management.controller;
 
+import com.qk.common.PageResult;
 import com.qk.common.Result;
-import com.qk.common.constant.BusinessStatusConstants;
-import com.qk.entity.Business;
+import com.qk.domain.business.BusinessDO;
+import com.qk.dto.business.BusinessDTO;
+import com.qk.dto.business.BusinessListDTO;
 import com.qk.management.service.BusinessService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 
 /**
  * @author 李智勇
@@ -22,13 +20,14 @@ import java.time.LocalDateTime;
 public class BusinessController {
     @Autowired
     private BusinessService businessService;
-@PostMapping
-//添加商机
-    public Result add(@RequestBody Business business){
-    business.setStatus(BusinessStatusConstants.WAIT_ALLOCATION);
-    business.setCreateTime(LocalDateTime.now());
-    business.setUpdateTime(LocalDateTime.now());
-    businessService.save(business);
+    @GetMapping
+    public Result list(BusinessListDTO dto){
+        PageResult<BusinessDO> result = businessService.businessList(dto);
+        return Result.success(result);
+    }
+    @PostMapping
+    public Result add(@RequestBody BusinessDTO dto){
+    businessService.businessadd(dto);
     return Result.success();
 }
 }

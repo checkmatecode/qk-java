@@ -11,7 +11,6 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClueDO extends Clue {
-
     // 归属人姓名
     private String assignName;
 }

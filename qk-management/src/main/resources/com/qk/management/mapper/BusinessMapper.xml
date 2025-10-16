@@ -1,5 +1,30 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.qk.management.mapper.BusinessMapper">
+    <select id="selectByPage" resultType="com.qk.domain.business.BusinessDO">
+        select
+            b.*,
+            u.name as assign_name
+        from business b
+        left join user u on b.user_id = u.id
+        <where>
+            <if test="id != null">
+                and b.id = #{id}
+            </if>
+            <if test="name != null and name != ''">
+                and b.name like concat('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and b.phone like concat('%',#{phone},'%')
+            </if>
+            <if test="status != null">
+                and b.status = #{status}
+            </if>
+            <if test="assignName != null and assignName != ''">
+                and u.name like concat('%',#{assignName},'%')
+            </if>
+        </where>
+        order by b.update_time desc
+    </select>
     <select id="selectCountBusiness" resultType="com.qk.domain.business.BusinessCountDO">
         select
             count(1) as business_total,
@@ -10,4 +35,5 @@
             count(if(status = 5, 1, null)) as business_convert_customer
         from business;
     </select>
+
 </mapper>

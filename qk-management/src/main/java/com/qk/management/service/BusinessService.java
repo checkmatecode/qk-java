@@ -1,11 +1,20 @@
 package com.qk.management.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.qk.common.PageResult;
+import com.qk.domain.business.BusinessDO;
+
+import com.qk.dto.business.BusinessDTO;
+import com.qk.dto.business.BusinessListDTO;
 import com.qk.entity.Business;
 /**
  * @author 李智勇
  * @data 2025/10/15 11:26
  */
 public interface BusinessService extends IService<Business> {
+    void businessadd(BusinessDTO dto);
+
+    PageResult<BusinessDO> businessList(BusinessListDTO dto);
+
 
 }
