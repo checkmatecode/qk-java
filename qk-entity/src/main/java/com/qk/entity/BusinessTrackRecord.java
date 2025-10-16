@@ -21,7 +21,7 @@ public class BusinessTrackRecord {
     private String record; // 沟通纪要
     private LocalDateTime createTime; // 创建时间
 
-    //扩展 - 跟进人姓名
-    @TableField(exist = false)
-    private String assignName;
+//    //扩展 - 跟进人姓名
+//    @TableField(exist = false)
+//    private String assignName;
 }

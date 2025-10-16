@@ -28,7 +28,6 @@ public class UpdateBusinessInfoDTO {
     private Integer channel; // 渠道来源，1:线上活动, 2:推广介绍
     private String remark; // 备注
     private Integer status; // 商机状态，1:待分配, 2:待跟进, 3:跟进中, 4:回收, 5:转客户
-    private Integer userId; // 归属人id，关联用户id
     private Integer clueId; // 归属线索id
     private LocalDateTime nextTime; // 下次跟进时间
     private Integer trackStatus; // 跟进状态, 1:接通, 2:拒绝, 3:无人接听

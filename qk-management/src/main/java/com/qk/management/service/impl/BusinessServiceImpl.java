@@ -10,6 +10,7 @@ import com.qk.common.PageResult;
 import com.qk.common.constant.BusinessStatusConstants;
 import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
+import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.domain.business.BusinessDO;
 
 import com.qk.dto.business.BusinessDTO;
@@ -58,6 +59,7 @@ private UserMapper userMapper;
         businessTrackRecord.setCreateTime(LocalDateTime.now());
         businessTrackRecord.setId(null);
         businessTrackRecord.setBusinessId(business.getId());
+        businessTrackRecord.setUserId(CurrentUserContextHolders.get());
         this.businessTrackRecordMapper.insert(businessTrackRecord);
     }
 
