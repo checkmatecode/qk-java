@@ -32,7 +32,7 @@ public class UpdateBusinessInfoDTO {
     private Integer clueId; // 归属线索id
     private LocalDateTime nextTime; // 下次跟进时间
     private Integer trackStatus; // 跟进状态, 1:接通, 2:拒绝, 3:无人接听
-    private String keyItems; // 沟通重点
+    private String[] keyItems; // 沟通重点
     private String record; // 沟通纪要
 
 }
