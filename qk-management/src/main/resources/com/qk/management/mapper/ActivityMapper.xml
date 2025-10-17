@@ -4,19 +4,18 @@
 <mapper namespace="com.qk.management.mapper.ActivityMapper">
     <insert id="insert" parameterType="com.qk.entity.Activity">
         INSERT INTO activity(channel, name, start_time, end_time, description, type, create_time, update_time
-        <if test="discount != null and discount!=''">
+        <if test="discount != null">
             ,discount
         </if>
-        <if test="voucher != null and voucher!=''">
+        <if test="voucher != null">
             ,voucher
         </if>
         )
-
-        VALUES (#{channel}, #{name}, #{startTime}, #{endTime}, #{description}, #{type}, #{createTime}, #{updateTime}
-        <if test="discount != null and discount!=''">
+        VALUES(#{channel}, #{name}, #{startTime}, #{endTime}, #{description}, #{type},#{createTime}, #{updateTime}
+        <if test="discount != null">
             ,#{discount}
         </if>
-        <if test="voucher != null and voucher!=''">
+        <if test="voucher != null">
             ,#{voucher}
         </if>
         )
@@ -57,25 +56,26 @@
 
 
     <select id="selectByPage" parameterType="com.qk.dto.activity.ActivityDTO" resultType="com.qk.entity.Activity">
-        select * from activity
+        SELECT * FROM activity
         <where>
             <if test="channel != null">
-                and channel = #{channel}
+                AND channel = #{channel}
             </if>
             <if test="type != null">
-                and type = #{type}
+                AND type = #{type}
             </if>
-            <if test="status == 1">
-                AND start_time &gt; NOW()
+            <if test="status != null and status==1">
+                AND  start_time> now()
             </if>
-            <if test="status == 2">
-                AND start_time &lt;= NOW() AND end_time &gt;= NOW()
+            <if test="status != null and status==2">
+                AND  start_time <![CDATA[<=]]> now()
+                AND  end_time >= now()
             </if>
-            <if test="status == 3">
-                AND end_time &lt; NOW()
+            <if test="status != null and status==3">
+                AND end_time <![CDATA[ <]]> now()
             </if>
         </where>
-        order by update_time desc
+        ORDER BY update_time DESC
     </select>
 
 </mapper>
