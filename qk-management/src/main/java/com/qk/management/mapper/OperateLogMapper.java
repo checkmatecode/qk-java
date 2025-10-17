@@ -1,0 +1,12 @@
+package com.qk.management.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.qk.entity.OperateLog;
+import org.apache.ibatis.annotations.Mapper;
+/**
+ * @author 李智勇
+ * @data 2025/10/17 19:43
+ */
+@Mapper
+public interface OperateLogMapper extends BaseMapper<OperateLog> {
+}
