@@ -3,6 +3,7 @@ package com.qk.management.controller;
 import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.entity.Dept;
+import com.qk.management.aop.anno.LogAnno;
 import com.qk.management.service.DeptService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,13 +19,14 @@ public class DeptController {
     public Result list(){
         return Result.success(deptService.list());
     }
+    @LogAnno
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除部门id:{}",id);
         deptService.deleteById(id);
         return Result.success();
     }
-
+    @LogAnno
     @PutMapping
     public Result update(@RequestBody Dept dept){
         log.info("修改部门:{}",dept);
@@ -50,7 +52,7 @@ public class DeptController {
         log.info("-----------------------++++++部门列表方法+++++--------------------------");
         return Result.success(pageResult);
     }
-
+    @LogAnno
     @PostMapping
     public Result addDept(@RequestBody Dept dept){
         log.info("新增部门:{}",dept);

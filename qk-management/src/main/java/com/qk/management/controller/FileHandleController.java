@@ -2,6 +2,7 @@ package com.qk.management.controller;
 
 import com.qk.common.Result;
 import com.qk.common.util.AliYunOSSOperators;
+import com.qk.management.aop.anno.LogAnno;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,6 +22,7 @@ import java.util.UUID;
 public class FileHandleController {
     @Autowired
     private AliYunOSSOperators oss;
+    @LogAnno
     @PostMapping("/upload")
     public Result upload(@RequestParam("image") MultipartFile image) {
         log.info("上传文件：{}", image);

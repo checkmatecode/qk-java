@@ -7,6 +7,4 @@ import com.qk.vo.portal.PortalVO;
  */
 public interface ReportOverviewService {
     PortalVO  reportOverviewWitchCache();
-
-    PortalVO reportOverview();
 }

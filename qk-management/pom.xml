@@ -12,6 +12,11 @@
     <artifactId>qk-management</artifactId>
 
     <dependencies>
+        <!--引入AOP的起步依赖-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
         <!--引入实体模块-->
         <dependency>
             <groupId>com.qk</groupId>

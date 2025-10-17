@@ -10,6 +10,7 @@ import com.qk.dto.clue.ClueListDTO;
 import com.qk.dto.clue.ClueListPoolDTO;
 import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.entity.Clue;
+import com.qk.management.aop.anno.LogAnno;
 import com.qk.management.service.ClueService;
 import com.qk.vo.clue.ClueVO;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,7 @@ public class ClueController {
         PageResult<CluePoolDO>  result = clueService.listPoolClue(dto);
         return Result.success(result);
     }
+    @LogAnno
     @PutMapping("/false/{id}")
     public Result updateClueStatusToFalse(@PathVariable Integer id) {
         clueService.updateById(Clue.builder()
@@ -42,12 +44,13 @@ public class ClueController {
                 .build());
         return Result.success();
     }
-
+    @LogAnno
     @PutMapping("/toBusiness/{id}")
     public Result toBusiness(@PathVariable Integer id) {
         clueService.toBusiness(id);
         return Result.success();
     }
+    @LogAnno
     @PutMapping
     public Result updateClueInfoById(@RequestBody UpdateClueInfoDTO dto) {
         clueService.updateClueInfoById(dto);
@@ -59,7 +62,7 @@ public class ClueController {
         ClueVO vo= clueService.getClueInfoById(id);
         return Result.success(vo);
     }
-
+    @LogAnno
     @PutMapping("/assign/{clueId}/{userId}")
     public Result updateClueById(@PathVariable Integer clueId, @PathVariable Integer userId) {
         clueService.updateById(Clue.builder()
@@ -76,6 +79,7 @@ public class ClueController {
         PageResult<ClueDO>  result = clueService.clueList(dto);
         return Result.success(result);
     }
+    @LogAnno
     @PostMapping
     public Result addCule(@RequestBody ClueDTO dto){
         clueService.addClue(dto);

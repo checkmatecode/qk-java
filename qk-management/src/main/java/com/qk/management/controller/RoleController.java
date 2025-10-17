@@ -3,6 +3,7 @@ package com.qk.management.controller;
 import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.entity.Role;
+import com.qk.management.aop.anno.LogAnno;
 import com.qk.management.service.RoleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,12 +23,14 @@ public class RoleController {
     public Result list(){
         return Result.success(roleService.list());
     }
+    @LogAnno
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除角色id:{}",id);
         roleService.deleteById(id);
         return Result.success();
     }
+    @LogAnno
     @PutMapping
     public Result update(@RequestBody Role role){
         log.info("修改角色:{}",role);
@@ -50,7 +53,7 @@ public class RoleController {
         log.info("分页查询角色,参数:角色名称={},当前页码={},每页大小={}", name, page, pageSize);
         return Result.success(pageResult);
     }
-
+    @LogAnno
     @PostMapping
     public Result addRole(@RequestBody Role role){
         log.info("新增角色:{}",role);

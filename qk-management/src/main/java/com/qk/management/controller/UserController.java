@@ -5,6 +5,7 @@ import com.qk.common.Result;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
 import com.qk.entity.User;
+import com.qk.management.aop.anno.LogAnno;
 import com.qk.management.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +36,7 @@ public class UserController {
         PageResult<UserDO> userPageResult = userService.list(dto);
         return Result.success(userPageResult);
     }
-
+    @LogAnno
     @PutMapping
     public Result updateUser(@RequestBody User user) {
         log.info("修改用户: {}", user);
@@ -49,13 +50,14 @@ public class UserController {
         User user = userService.getUserById(id);
         return Result.success(user);
     }
-
+    @LogAnno
     @DeleteMapping("/{ids}")
     public Result deleteUsers(@PathVariable("ids") List<Integer> ids) {
         log.info("批量删除用户: {}", ids);
         userService.deleteUsers(ids);
         return Result.success();
     }
+    @LogAnno
     @PostMapping
     public Result add(@RequestBody User user) {
         userService.add(user);

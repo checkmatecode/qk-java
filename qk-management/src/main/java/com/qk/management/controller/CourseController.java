@@ -3,6 +3,7 @@ package com.qk.management.controller;
 import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.entity.Course;
+import com.qk.management.aop.anno.LogAnno;
 import com.qk.management.service.CourseService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,13 +27,14 @@ public class CourseController {
     public Result list(){
         return Result.success(courseService.list());
     }
-
+    @LogAnno
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id){
         log.info("删除课程id:{}",id);
         courseService.deleteById(id);
         return Result.success();
     }
+    @LogAnno
     @PutMapping
     public Result update(@RequestBody Course course){
         log.info("修改课程:{}",course);
@@ -57,6 +59,7 @@ public class CourseController {
         log.info("分页查询课程,参数:课程主题={},课程名称={},课程目标={},当前页码={},每页大小={}", subject, name, target, page, pageSize);
         return Result.success(pageResult);
     }
+    @LogAnno
     @PostMapping
     public Result addCourse(@RequestBody Course course){
         log.info("添加课程：{}", course);
