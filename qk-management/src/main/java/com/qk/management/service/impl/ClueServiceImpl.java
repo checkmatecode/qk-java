@@ -63,7 +63,6 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     }
 
     @Transactional
-
     @Override
     public void toBusiness(Integer id) {
         Clue clue = this.baseMapper.selectById(id);

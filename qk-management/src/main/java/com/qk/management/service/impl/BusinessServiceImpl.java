@@ -18,8 +18,10 @@ import com.qk.dto.business.BusinessListDTO;
 import com.qk.dto.business.UpdateBusinessInfoDTO;
 import com.qk.entity.Business;
 import com.qk.entity.BusinessTrackRecord;
+import com.qk.entity.Customer;
 import com.qk.management.mapper.BusinessMapper;
 import com.qk.management.mapper.BusinessTrackRecordMapper;
+import com.qk.management.mapper.CustomerMapper;
 import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.BusinessService;
 import com.qk.vo.business.BusinessVO;
@@ -30,7 +32,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @author 李智勇
@@ -46,6 +47,24 @@ private BusinessMapper businessMapper;
 private BusinessTrackRecordMapper businessTrackRecordMapper;
 @Autowired
 private UserMapper userMapper;
+@Autowired
+private CustomerMapper customerMapper;
+    @Transactional
+    @Override
+    public void toCustomer(Integer id) {
+        Business business = this.baseMapper.selectById(id);
+        business.setStatus(BusinessStatusConstants.CONVERT_TO_CLUE);
+        business.setUpdateTime(LocalDateTime.now());
+        this.baseMapper.updateById(business);
+        Customer customer = BeanUtil.copyProperties(business, Customer.class);
+        customer.setId(null);
+        customer.setCreateTime(LocalDateTime.now());
+        customer.setUpdateTime(LocalDateTime.now());
+        customer.setBusinessId(id);
+        this.customerMapper.insert(customer);
+
+    }
+
     @Transactional
     @Override
     public void updateBusinessInfoById(UpdateBusinessInfoDTO dto) {

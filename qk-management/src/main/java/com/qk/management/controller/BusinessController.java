@@ -28,6 +28,22 @@ public class BusinessController {
     @Autowired
     private BusinessService businessService;
     @LogAnno
+    @PutMapping("/back/{id}")
+    public Result updateBusinessStatusToBack(@PathVariable Integer id) {
+        businessService.updateById(Business.builder()
+                .id(id)
+                .status(BusinessStatusConstants.RECOVERY)
+                .updateTime(LocalDateTime.now())
+                .build());
+        return Result.success();
+    }
+    @LogAnno
+    @PostMapping("/toCustomer/{id}")
+    public Result toCustomer(@PathVariable Integer id) {
+        businessService.toCustomer(id);
+        return Result.success();
+    }
+    @LogAnno
     @PutMapping
     public Result updateBusinessInfoById(@RequestBody UpdateBusinessInfoDTO dto) {
         businessService.updateBusinessInfoById(dto);

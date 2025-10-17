@@ -15,6 +15,8 @@ import com.qk.vo.business.BusinessVO;
  * @data 2025/10/15 11:26
  */
 public interface BusinessService extends IService<Business> {
+    void toCustomer(Integer id);
+
     void updateBusinessInfoById(UpdateBusinessInfoDTO dto);
 
     BusinessVO getBusinessInfoById(Integer id);
