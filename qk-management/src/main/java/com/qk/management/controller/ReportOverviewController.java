@@ -22,7 +22,7 @@ public class ReportOverviewController {
 
     @GetMapping("/report/overview")
     public Result reportOverview(){
-        PortalVO vo = reportOverviewService.reportOverviewWitchCache();
+        PortalVO vo = reportOverviewService.reportOverview();
         return Result.success(vo);
     }
 }
