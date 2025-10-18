@@ -1,4 +1,25 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.qk.management.mapper.CustomerMapper">
 
+    <select id="selectByPage" resultType="com.qk.domain.customer.CustomerDO">
+        select
+            c.*,
+            r.name as course_name
+        from customer c
+        left join course r on c.course_id = r.id
+        <where>
+            <if test="subject != null ">
+                and c.subject = #{subject}
+            </if>
+            <if test="name != null and name != ''">
+                and c.name like concat('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and c.phone like concat('%',#{phone},'%')
+            </if>
+            <if test="channel != null ">
+                and c.channel = #{channel}
+            </if>
+        </where>
+    </select>
 </mapper>
