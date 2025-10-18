@@ -1,5 +1,27 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.qk.management.mapper.BusinessMapper">
+    <select id="selectPoolBusiness" resultType="com.qk.domain.business.BusinessPoolDO">
+        select
+            b.*
+        from business b
+        <where>
+            b.status = 4
+            <if test="businessId != null">
+                and b.id = #{businessId}
+            </if>
+            <if test="name != null and name != ''">
+                and b.name like concat('%',#{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and b.phone like concat('%',#{phone},'%')
+            </if>
+            <if test="subject != null and subject != ''">
+                and b.subject like concat('%',#{subject},'%')
+            </if>
+
+        </where>
+        order by b.update_time desc
+    </select>
     <select id="selectByPage" resultType="com.qk.domain.business.BusinessDO">
         select
             b.*,

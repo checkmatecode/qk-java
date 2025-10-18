@@ -13,8 +13,10 @@ import com.qk.common.exception.CommonException;
 import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.domain.business.BusinessDO;
 
+import com.qk.domain.business.BusinessPoolDO;
 import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
+import com.qk.dto.business.BusinessListPoolDTO;
 import com.qk.dto.business.UpdateBusinessInfoDTO;
 import com.qk.entity.Business;
 import com.qk.entity.BusinessTrackRecord;
@@ -49,6 +51,18 @@ private BusinessTrackRecordMapper businessTrackRecordMapper;
 private UserMapper userMapper;
 @Autowired
 private CustomerMapper customerMapper;
+
+    @Override
+    public PageResult<BusinessPoolDO> listPoolBusiness(BusinessListPoolDTO dto) {
+        PageHelper.startPage(dto.getPage(), dto.getPageSize());
+        List<BusinessPoolDO> list = businessMapper.selectPoolBusiness(dto);
+        Page<BusinessPoolDO> page = (Page<BusinessPoolDO>) list;
+        return PageResult.<BusinessPoolDO>builder()
+                .total(page.getTotal())
+                .rows(page.getResult())
+                .build();
+    }
+
     @Transactional
     @Override
     public void toCustomer(Integer id) {

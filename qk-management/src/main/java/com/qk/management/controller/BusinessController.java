@@ -4,8 +4,10 @@ import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.common.constant.BusinessStatusConstants;
 import com.qk.domain.business.BusinessDO;
+import com.qk.domain.business.BusinessPoolDO;
 import com.qk.dto.business.BusinessDTO;
 import com.qk.dto.business.BusinessListDTO;
+import com.qk.dto.business.BusinessListPoolDTO;
 import com.qk.dto.business.UpdateBusinessInfoDTO;
 import com.qk.entity.Business;
 import com.qk.management.aop.anno.LogAnno;
@@ -27,6 +29,13 @@ import java.time.LocalDateTime;
 public class BusinessController {
     @Autowired
     private BusinessService businessService;
+    @GetMapping("/pool")
+    public Result listPoolBusiness(BusinessListPoolDTO dto) {
+        PageResult<BusinessPoolDO>  result = businessService.listPoolBusiness(dto);
+        return Result.success(result);
+    }
+
+
     @LogAnno
     @PutMapping("/back/{id}")
     public Result updateBusinessStatusToBack(@PathVariable Integer id) {
