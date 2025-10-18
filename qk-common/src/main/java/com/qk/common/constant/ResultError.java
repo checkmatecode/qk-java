@@ -6,5 +6,5 @@ package com.qk.common.constant;
  */
 
 public class ResultError {
-    public static final String OPERATE_FAILED = "您的操作失败，请稍后重试！";
+    public static final String OPERATE_FAILED = "您的网络有问题，请稍后重试！";
 }

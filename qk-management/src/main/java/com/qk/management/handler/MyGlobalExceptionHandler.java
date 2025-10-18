@@ -1,6 +1,7 @@
 package com.qk.management.handler;
 
 import com.qk.common.Result;
+import com.qk.common.constant.ResultError;
 import com.qk.common.exception.CommonException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,7 +19,7 @@ public class MyGlobalExceptionHandler {
     public Result handleException(Exception e){//方法形参中指定能够处理的异常类型
         log.error("服务器发生异常:{}", e.getMessage());
         //捕获到异常之后，响应一个标准的Result
-        return Result.error("您的网络有问题，请稍后重试！");
+        return Result.error(ResultError.OPERATE_FAILED);
     }
     //@ExceptionHandler(value = CommonException.class)
     public Result handleCommonException(CommonException e) {

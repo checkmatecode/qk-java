@@ -1,8 +1,8 @@
 package com.qk.management.aop;
+
 import cn.hutool.json.JSONUtil;
-import com.qk.common.Result;
-import com.qk.common.constant.ResultError;
 import com.qk.common.enums.ParamEnum;
+import com.qk.common.exception.CommonException;
 import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.entity.OperateLog;
 import com.qk.management.mapper.OperateLogMapper;
@@ -58,7 +58,7 @@ public class LogRecordAspect {
                 log.error("操作日志写入数据库失败:{}", e.getMessage());
             }
         } catch (Throwable e) {
-            returnValue = Result.error(ResultError.OPERATE_FAILED);
+            CommonException.throwCommonException(ParamEnum.OPERATE_ERROR);
             log.error("操作失败:{}", e.getMessage());
         }
         return returnValue;

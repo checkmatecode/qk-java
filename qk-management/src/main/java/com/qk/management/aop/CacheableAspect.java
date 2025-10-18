@@ -2,8 +2,8 @@ package com.qk.management.aop;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONUtil;
-import com.qk.common.Result;
-import com.qk.common.constant.ResultError;
+import com.qk.common.enums.ParamEnum;
+import com.qk.common.exception.CommonException;
 import com.qk.management.aop.anno.Cacheable;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -56,7 +56,8 @@ public class CacheableAspect {
         try {
             returnValue = pjp.proceed();
         } catch (Throwable e) {
-            returnValue = Result.error(ResultError.OPERATE_FAILED);
+            log.error("查询数据库异常:{}", e.getMessage());
+            CommonException.throwCommonException(ParamEnum.OPERATE_ERROR);
         }
         try {
             redisClient.opsForValue().set(key, JSONUtil.toJsonStr(returnValue), expireTime, expireTimeUnit);

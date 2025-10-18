@@ -10,6 +10,7 @@ public enum ParamEnum implements Code{
     LOGIN_USERNAME_ERROR("登录用户名错误", 10003),
     LOGIN_STATUS_ERROR("登录用户被停用", 10004),
     ACTIVITY_REFERENCE_ERROR("活动被引用无法删除", 10005),
+    OPERATE_ERROR("操作有误", 10006),
     ;
 
     private final String msg;
