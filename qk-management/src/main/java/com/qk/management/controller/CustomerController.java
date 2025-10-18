@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.*;
 public class CustomerController {
     @Autowired
     private CustomerService customerService;
+    @LogAnno
+    @PutMapping
+    public Result updata(@RequestBody Customer customer){
+        customerService.updateById(customer);
+        return Result.success();
+    }
     @GetMapping("/{id}")
     public Result getById(@PathVariable Integer id) {
         Customer customer = customerService.getById(id);
