@@ -1,4 +1,17 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.qk.management.mapper.OperateLogMapper">
 
+    <select id="selectByPage" resultType="com.qk.domain.operatelog.OperateLogDO">
+        select
+            o.*,
+            u.name as operate_user_name
+        from operate_log o
+        left join user u on o.operate_user_id = u.id
+        <where>
+            <if test="operateUserName != null and operateUserName != ''">
+                and u.name like concat('%',#{operateUserName},'%')
+            </if>
+        </where>
+        order by o.operate_time desc
+    </select>
 </mapper>

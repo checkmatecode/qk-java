@@ -1,6 +1,11 @@
 package com.qk.management.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.qk.common.PageResult;
+import com.qk.domain.operatelog.OperateLogDO;
+import com.qk.dto.operatelog.OperateLogDTO;
 import com.qk.entity.OperateLog;
 import com.qk.management.mapper.OperateLogMapper;
 import com.qk.management.service.OperateLogService;
@@ -15,4 +20,15 @@ import org.springframework.stereotype.Service;
 @Service
 @SuppressWarnings("all")
 public class OperateLogServiceImpl extends ServiceImpl<OperateLogMapper, OperateLog> implements OperateLogService {
+
+    @Override
+    public PageResult<OperateLogDO> operateLogList(OperateLogDTO dto) {
+        PageHelper.startPage(dto.getPage(), dto.getPageSize());
+        Page<OperateLogDO> list = baseMapper.selectByPage(dto);
+        return PageResult.<OperateLogDO>builder()
+                .total(list.getTotal())
+                .rows(list.getResult())
+                .build();
+
+    }
 }
